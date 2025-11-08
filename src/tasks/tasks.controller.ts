@@ -1,7 +1,8 @@
-import { Body, Controller, Get, NotFoundException, Param, Post } from '@nestjs/common';
+import { Body, Controller, Get, NotFoundException, Param, Patch, Post } from '@nestjs/common';
 import { TasksService } from './tasks.service';
 import type { ITask } from './tasks.model';
 import { CreateTaskDto } from './create-task.dto';
+import { UpdateTaskStatusDto } from './update-status.dto';
 
 @Controller('tasks')
 export class TasksController {
@@ -26,5 +27,14 @@ export class TasksController {
     @Post()
     public create(@Body() data: CreateTaskDto): ITask {
         return this.tasksService.save(data);
+    }
+
+    @Patch("/:id/status")
+    public updateStatus(
+        @Param("id") id: string,
+        @Body() statusDto: UpdateTaskStatusDto): ITask {
+        
+            return this.tasksService.updateStatus(id, statusDto);
+            
     }
 }
