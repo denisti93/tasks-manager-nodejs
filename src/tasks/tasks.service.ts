@@ -20,9 +20,7 @@ export class TasksService {
         const id = randomUUID();
         const newTask: ITask = {
             id: id,
-            title: createTaskDto.title,
-            description: createTaskDto.description,
-            status: createTaskDto.status
+            ...createTaskDto
         }
 
         this.tasks.push(newTask);
