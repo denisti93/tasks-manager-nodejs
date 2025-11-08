@@ -36,4 +36,8 @@ export class TasksService {
         taskToUpdate.status = status.status;
         return taskToUpdate;
     }
+
+    public deleteItem(idToRemove: string) {
+        this.tasks = this.tasks.filter((task) => task.id !== idToRemove);
+    }
 }
