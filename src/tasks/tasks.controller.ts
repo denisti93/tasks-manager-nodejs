@@ -4,6 +4,7 @@ import type { ITask } from './tasks.model';
 import { CreateTaskDto } from './create-task.dto';
 import { UpdateTaskStatusDto } from './update-status.dto';
 import { UpdateTaskDto } from './update-task.dto';
+import { Task } from './task.entity';
 
 @Controller('tasks')
 export class TasksController {
@@ -11,23 +12,23 @@ export class TasksController {
     constructor(private readonly tasksService: TasksService) {}
 
     @Get()
-    public findAll(): ITask[] {
+    public findAll(): Promise<ITask[]> {
         return this.tasksService.findAll();
     }
 
     @Get("/:id")
-    public findOne(@Param("id") id: string): ITask {
-        const task = this.tasksService.findOne(id);
+    public async findOne(@Param("id") id: string): Promise<Task> {
+        const task = await this.tasksService.findOne(id);
 
-        if(task) {
-            return task;
+        if(!task) {
+            throw new NotFoundException();
         }
-        throw new NotFoundException();
+        return task;
     }
 
     @Post()
-    public create(@Body() data: CreateTaskDto): ITask {
-        return this.tasksService.save(data);
+    public create(@Body() data: CreateTaskDto): Promise<Task> {
+        return this.tasksService.create(data);
     }
 
     @Patch("/:id/status")
