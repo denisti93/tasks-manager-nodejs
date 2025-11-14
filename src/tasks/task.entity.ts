@@ -7,13 +7,21 @@ export class Task {
     @PrimaryGeneratedColumn('uuid')
     id: string;
 
-    @Column()
+    @Column({
+        type: 'varchar',
+        length: 100,
+        nullable: false
+    })
     title: string;
 
     @Column()
     description: string; 
     
-    @Column()
+    @Column({
+        type: 'enum',
+        enum: TaskStatus,
+        default: TaskStatus.OPEN
+    })
     status: TaskStatus 
 
 }
